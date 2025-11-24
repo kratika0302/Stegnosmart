@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StegLabs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <header class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-brand">
+                        <div class="hero-icon">
+                            <svg width="80" height="80" viewBox="0 0 190 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <defs>
+                                <filter id="glowGreen" x="-50%" y="-50%" width="200%" height="200%">
+                                  <feGaussianBlur stdDeviation="7" result="blur"/>
+                                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                </filter>
+                                <filter id="glowCyan" x="-50%" y="-50%" width="200%" height="200%">
+                                  <feGaussianBlur stdDeviation="9" result="blur"/>
+                                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                </filter>
+                                <linearGradient id="imgGrad" x1="0" y1="0" x2="1" y2="1">
+                                  <stop offset="0%" stop-color="#0A1025"/>
+                                  <stop offset="100%" stop-color="#132658"/>
+                                </linearGradient>
+                              </defs>
+                              <rect x="20" y="20" width="150" height="150" rx="22"
+                                    fill="url(#imgGrad)" stroke="#00ff8a" stroke-width="3"
+                                    filter="url(#glowGreen)" />
+                              <rect x="38" y="38" width="26" height="26" rx="6" fill="#00ff8a" opacity="0.9"/>
+                              <rect x="70" y="38" width="26" height="26" rx="6" fill="#00ff8a" opacity="0.4"/>
+                              <rect x="102" y="38" width="26" height="26" rx="6" fill="#00ff8a" opacity="0.15"/>
+                              <rect x="38" y="70" width="26" height="26" rx="6" fill="#00ff8a" opacity="0.2"/>
+                              <rect x="70" y="70" width="26" height="26" rx="6" fill="#00ff8a" opacity="0.55"/>
+                              <rect x="102" y="70" width="26" height="26" rx="6" fill="#00ff8a" opacity="0.9"/>
+                              <rect x="55" y="105" width="80" height="60" rx="12"
+                                    fill="#00ff8a" stroke="#00ffbf" stroke-width="3"
+                                    filter="url(#glowGreen)" />
+                              <path d="M80 105 v-20 a22 22 0 0 1 44 0 v20"
+                                    stroke="#00ffbf" stroke-width="7" fill="none" filter="url(#glowGreen)" />
+                              <g transform="translate(155, 118)" filter="url(#glowCyan)">
+                                <circle cx="0" cy="0" r="20" fill="#3af3ff" stroke="#a7f8ff" stroke-width="4"/>
+                                <rect x="-58" y="-6" width="48" height="12" rx="6"
+                                      fill="#3af3ff" stroke="#a7f8ff" stroke-width="3"/>
+                                <path d="M-58 -12 h14 v6 h-4 v8 h6 v6 h-16 z" fill="#3af3ff" stroke="#a7f8ff" stroke-width="2" stroke-linejoin="round"/>
+                              </g>
+                            </svg>
+                        </div>
+                        <h1 class="hero-title">StegLabs</h1>
+                    </div>
+                    <p class="hero-subtitle">Hide and extract secret messages in images with ease</p>
+                    <div class="hero-description">
+                        <p>Choose your action to get started with secure message hiding:</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="action-cards">
+                <div class="action-card" onclick="showPage('upload-page', 'encode')">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Hide Text in Image</h3>
+                    <p>Upload an image and hide your secret message inside it</p>
+                    <div class="card-button">Get Started →</div>
+                </div>
+
+                <div class="action-card" onclick="showPage('upload-page', 'decode')">
+                    <div class="card-icon">🕵️</div>
+                    <h3>Extract Hidden Text</h3>
+                    <p>Upload an image with hidden text to reveal the secret message</p>
+                    <div class="card-button">Get Started →</div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h3>How Steganography Works</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">🎯</span>
+                        <div class="feature-content">
+                            <h4>Invisible Changes</h4>
+                            <p>Text is hidden by modifying the least significant bits of image pixels</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💾</span>
+                        <div class="feature-content">
+                            <h4>Full Quality</h4>
+                            <p>Original image resolution and quality are completely preserved</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🔒</span>
+                        <div class="feature-content">
+                            <h4>Secure</h4>
+                            <p>Hidden messages are undetectable to the human eye</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📱</span>
+                        <div class="feature-content">
+                            <h4>Easy to Use</h4>
+                            <p>Simple step-by-step process for hiding and extracting text</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Page -->
+        <div id="upload-page" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="showPage('home-page')">← Back to Home</button>
+                <h2 id="upload-title">Upload Image</h2>
+            </div>
+
+            <div class="upload-section">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <h3>Drop your image here</h3>
+                        <p>or click to browse files</p>
+                        <input type="file" id="image-upload" accept="image/*" hidden>
+                        <div class="supported-formats">
+                            <small>Supported: PNG, JPEG, JPG, GIF</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upload-preview" id="upload-preview">
+                    <div class="preview-header">
+                        <h3>Selected Image</h3>
+                        <button class="change-btn" onclick="changeImage()">Change Image</button>
+                    </div>
+                    <div class="preview-content">
+                        <canvas id="preview-canvas"></canvas>
+                        <div class="image-info" id="image-info"></div>
+                    </div>
+                    <button class="continue-btn" id="continue-btn">Continue →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Process Page -->
+        <div id="process-page" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="showPage('upload-page')">← Back</button>
+                <h2 id="process-title">Process Image</h2>
+            </div>
+
+            <!-- Encode Section -->
+            <div id="encode-section" class="process-section">
+                <div class="input-section">
+                    <div class="image-display">
+                        <h3>Your Image</h3>
+                        <canvas id="encode-canvas"></canvas>
+                    </div>
+                    
+                    <div class="text-input-section">
+                        <h3>Enter Secret Message</h3>
+                        <textarea id="secret-text" placeholder="Type your secret message here..." maxlength="5000"></textarea>
+                        <div class="char-counter">
+                            <span id="char-count">0</span> / 5000 characters
+                        </div>
+                        <button class="process-btn" id="encode-btn">🔐 Hide Text in Image</button>
+                    </div>
+                </div>
+
+                <div id="encode-result" class="result-section">
+                    <div class="result-header">
+                        <h3>✅ Text Successfully Hidden!</h3>
+                        <p>Your secret message has been embedded in the image</p>
+                    </div>
+                    <div class="result-content">
+                        <canvas id="encoded-result-canvas"></canvas>
+                        <div class="result-actions">
+                            <button class="download-btn" id="download-encoded">📥 Download Image</button>
+                            <button class="new-btn" onclick="showPage('home-page')">🔄 Start Over</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decode Section -->
+            <div id="decode-section" class="process-section">
+                <div class="decode-display">
+                    <h3>Image with Hidden Text</h3>
+                    <canvas id="decode-canvas"></canvas>
+                    <button class="process-btn" id="decode-btn">🔍 Extract Hidden Text</button>
+                </div>
+
+                <div id="decode-result" class="result-section">
+                    <div class="result-header">
+                        <h3>🎯 Hidden Text Extracted!</h3>
+                        <p>Here's the secret message that was hidden in the image:</p>
+                    </div>
+                    <div class="result-content">
+                        <div class="extracted-text-container">
+                            <textarea id="extracted-text" readonly placeholder="Extracted hidden text will appear here..." aria-label="Extracted hidden text"></textarea>
+                            <button class="copy-btn" id="copy-text">📋 Copy Text</button>
+                        </div>
+                        <div class="result-actions">
+                            <button class="new-btn" onclick="showPage('home-page')">🔄 Hide More Text</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <p id="loading-text">Processing...</p>
+            </div>
+        </div>
+
+        <!-- Toast Messages -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
